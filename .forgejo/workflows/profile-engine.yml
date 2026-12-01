@@ -61,6 +61,8 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v7
         with:
+          # Scheduled runs may retain an older SHA after skip-ci commits.
+          ref: ${{ github.event_name == 'schedule' && 'refs/heads/main' || github.sha }}
           fetch-depth: 0
 
       # Names + set/not-set only. Values are NEVER printed.
